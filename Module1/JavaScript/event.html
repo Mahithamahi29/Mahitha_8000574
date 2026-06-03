@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Events</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .event-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Community Events</h1>
+
+    <!-- Search Box -->
+    <input type="text" id="searchBox" placeholder="Search Event">
+
+    <!-- Category Filter -->
+    <select id="categoryFilter">
+        <option value="All">All</option>
+        <option value="Music">Music</option>
+        <option value="Workshop">Workshop</option>
+        <option value="Health">Health</option>
+    </select>
+
+    <div id="eventContainer"></div>
+
+    <script>
+        const events = [
+            { name: "Rock Concert", category: "Music" },
+            { name: "Classical Night", category: "Music" },
+            { name: "Baking Workshop", category: "Workshop" },
+            { name: "Yoga Session", category: "Health" }
+        ];
+
+        const container = document.getElementById("eventContainer");
+
+        function displayEvents(eventList) {
+            container.innerHTML = "";
+
+            eventList.forEach(event => {
+                const card = document.createElement("div");
+                card.className = "event-card";
+
+                card.innerHTML = `
+                    <h3>${event.name}</h3>
+                    <p>Category: ${event.category}</p>
+                `;
+
+                const btn = document.createElement("button");
+                btn.innerText = "Register";
+
+                btn.onclick = function () {
+                    alert("Registered for " + event.name);
+                };
+
+                card.appendChild(btn);
+                container.appendChild(card);
+            });
+        }
+
+        displayEvents(events);
+
+        document.getElementById("categoryFilter").onchange = function () {
+            const category = this.value;
+
+            if (category === "All") {
+                displayEvents(events);
+            } else {
+                const filtered = events.filter(
+                    event => event.category === category
+                );
+                displayEvents(filtered);
+            }
+        };
+
+        document.getElementById("searchBox").addEventListener("keydown", function () {
+            setTimeout(() => {
+                const text = this.value.toLowerCase();
+
+                const searched = events.filter(event =>
+                    event.name.toLowerCase().includes(text)
+                );
+
+                displayEvents(searched);
+            }, 0);
+        });
+    </script>
+
+</body>
+</html>

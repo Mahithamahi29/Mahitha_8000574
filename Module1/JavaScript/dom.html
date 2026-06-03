@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Events</title>
+</head>
+<body>
+
+    <h1>Community Events</h1>
+
+    <div id="eventContainer"></div>
+
+    <script>
+        const eventContainer = document.querySelector("#eventContainer");
+
+        const events = [
+          { title: "Baking Workshop", category: "Workshop", registered: false },
+          { title: "Rock Concert", category: "Music", registered: false },
+          { title: "Yoga Session", category: "Health", registered: false }
+        ];
+
+        function displayEvents() {
+          eventContainer.innerHTML = "";
+
+          events.forEach((event, index) => {
+            const card = document.createElement("div");
+
+            card.innerHTML = `
+              <h3>${event.title}</h3>
+              <p>Category: ${event.category}</p>
+              <p>Status: ${event.registered ? "Registered" : "Not Registered"}</p>
+            `;
+
+            const button = document.createElement("button");
+            button.textContent = event.registered
+              ? "Cancel Registration"
+              : "Register";
+
+            button.addEventListener("click", () => {
+              events[index].registered = !events[index].registered;
+              displayEvents();
+            });
+
+            card.appendChild(button);
+            eventContainer.appendChild(card);
+          });
+        }
+
+        displayEvents();
+    </script>
+
+</body>
+</html>

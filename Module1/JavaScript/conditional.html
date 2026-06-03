@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Conditionals, Loops, and Error Handling</title>
+</head>
+<body>
+
+    <h2>Available Community Events</h2>
+
+    <div id="events"></div>
+
+    <script>
+        const eventList = [
+            {
+                name: "Rock Concert",
+                date: "2026-12-15",
+                seats: 10
+            },
+            {
+                name: "Yoga Session",
+                date: "2025-01-10",
+                seats: 20
+            },
+            {
+                name: "Baking Workshop",
+                date: "2026-08-20",
+                seats: 0
+            }
+        ];
+
+        const today = new Date();
+        const eventsDiv = document.getElementById("events");
+
+        // Loop through events using forEach()
+        eventList.forEach((event, index) => {
+
+            const eventDate = new Date(event.date);
+
+            // Use if-else to show only upcoming events with seats
+            if (eventDate > today && event.seats > 0) {
+
+                eventsDiv.innerHTML += `
+                    <div>
+                        <h3>${event.name}</h3>
+                        <p>Date: ${event.date}</p>
+                        <p>Seats: <span id="seat${index}">${event.seats}</span></p>
+                        <button onclick="register(${index})">
+                            Register
+                        </button>
+                        <hr>
+                    </div>
+                `;
+            }
+        });
+
+        // Registration with try-catch
+        function register(index) {
+
+            try {
+
+                if (eventList[index].seats <= 0) {
+                    throw new Error("No seats available");
+                }
+
+                eventList[index].seats--;
+
+                document.getElementById(`seat${index}`).textContent =
+                    eventList[index].seats;
+
+                alert("Registration Successful!");
+
+            } catch (error) {
+
+                alert(error.message);
+                console.error(error);
+
+            }
+        }
+    </script>
+
+</body>
+</html>

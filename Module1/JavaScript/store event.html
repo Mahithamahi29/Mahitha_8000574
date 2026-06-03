@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Syntax, Data Types, and Operators</title>
+</head>
+<body>
+
+    <h2>Community Event Details</h2>
+
+    <p id="eventInfo"></p>
+    <button onclick="register()">Register</button>
+
+    <script>
+        // Using const for event name and date
+        const eventName = "Community Workshop";
+        const eventDate = "15 June 2026";
+
+        // Using let for seats
+        let availableSeats = 50;
+
+        // Display event information using template literals
+        document.getElementById("eventInfo").innerHTML =
+            `Event: ${eventName}<br>
+             Date: ${eventDate}<br>
+             Available Seats: ${availableSeats}`;
+
+        // Manage seat count using --
+        function register() {
+            if (availableSeats > 0) {
+                availableSeats--;
+
+                document.getElementById("eventInfo").innerHTML =
+                    `Event: ${eventName}<br>
+                     Date: ${eventDate}<br>
+                     Available Seats: ${availableSeats}`;
+            } else {
+                alert("No seats available!");
+            }
+        }
+    </script>
+
+</body>
+</html>

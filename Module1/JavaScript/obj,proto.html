@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Objects and Prototypes</title>
+</head>
+<body>
+
+    <h2>Community Event Details</h2>
+
+    <div id="output"></div>
+
+    <script>
+
+        // Event Constructor
+        function Event(name, date, seats) {
+            this.name = name;
+            this.date = date;
+            this.seats = seats;
+        }
+
+        // Add method to prototype
+        Event.prototype.checkAvailability = function () {
+            if (this.seats > 0) {
+                return "Seats Available";
+            } else {
+                return "Event Full";
+            }
+        };
+
+        // Create Event Objects
+        const event1 = new Event(
+            "Rock Concert",
+            "15-Jun-2026",
+            50
+        );
+
+        const event2 = new Event(
+            "Baking Workshop",
+            "20-Jun-2026",
+            0
+        );
+
+        let output = "";
+
+        // Display Event 1 Details
+        output += "<h3>Event 1</h3>";
+
+        Object.entries(event1).forEach(([key, value]) => {
+            output += `${key}: ${value}<br>`;
+        });
+
+        output +=
+            "Availability: " +
+            event1.checkAvailability() +
+            "<hr>";
+
+        // Display Event 2 Details
+        output += "<h3>Event 2</h3>";
+
+        Object.entries(event2).forEach(([key, value]) => {
+            output += `${key}: ${value}<br>`;
+        });
+
+        output +=
+            "Availability: " +
+            event2.checkAvailability();
+
+        document.getElementById("output").innerHTML = output;
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functions, Scope, Closures, Higher-Order Functions</title>
+</head>
+<body>
+
+    <h2>Community Events</h2>
+
+    <div id="output"></div>
+
+    <script>
+
+        // Event list
+        let events = [
+            { name: "Rock Concert", category: "Music" },
+            { name: "Baking Workshop", category: "Workshop" },
+            { name: "Yoga Session", category: "Health" }
+        ];
+
+        // addEvent()
+        function addEvent(name, category) {
+            events.push({ name, category });
+        }
+
+        // registerUser()
+        function registerUser(userName, eventName) {
+            return `${userName} registered for ${eventName}`;
+        }
+
+        // filterEventsByCategory()
+        function filterEventsByCategory(category) {
+            return events.filter(event => event.category === category);
+        }
+
+        // Closure to track registrations
+        function registrationCounter(category) {
+
+            let totalRegistrations = 0;
+
+            return function () {
+                totalRegistrations++;
+                return `${category} Registrations: ${totalRegistrations}`;
+            };
+        }
+
+        const musicCounter = registrationCounter("Music");
+
+        // Higher-Order Function with Callback
+        function searchEvents(callback) {
+            return events.filter(callback);
+        }
+
+        // Add new event
+        addEvent("Classical Night", "Music");
+
+        // Register users
+        let output = "";
+
+        output += registerUser("John", "Rock Concert") + "<br>";
+        output += musicCounter() + "<br>";
+        output += musicCounter() + "<br><br>";
+
+        // Filter by category
+        const musicEvents = filterEventsByCategory("Music");
+
+        output += "<b>Music Events:</b><br>";
+
+        musicEvents.forEach(event => {
+            output += event.name + "<br>";
+        });
+
+        output += "<br><b>Search Result:</b><br>";
+
+        // Callback for dynamic search
+        const searchResult = searchEvents(event =>
+            event.name.includes("Workshop")
+        );
+
+        searchResult.forEach(event => {
+            output += event.name + "<br>";
+        });
+
+        document.getElementById("output").innerHTML = output;
+
+    </script>
+
+</body>
+</html>

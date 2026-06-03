@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX & Fetch API Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        #message {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Event Registration</h2>
+
+    <form id="registrationForm">
+        <label>Name:</label><br>
+        <input type="text" id="name" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email" required><br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const userData = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value
+            };
+
+            message.textContent = "Submitting...";
+            message.className = "";
+
+            // Simulate delayed response
+            setTimeout(() => {
+
+                fetch("https://jsonplaceholder.typicode.com/posts", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(userData)
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Request Failed");
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    message.textContent =
+                        "Registration Successful!";
+                    message.className = "success";
+
+                    console.log(data);
+                })
+                .catch(error => {
+                    message.textContent =
+                        "Registration Failed!";
+                    message.className = "error";
+
+                    console.log(error);
+                });
+
+            }, 2000); // 2-second delay
+
+        });
+    </script>
+
+</body>
+</html>

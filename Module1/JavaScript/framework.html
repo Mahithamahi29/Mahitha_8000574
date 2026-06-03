@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Example</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        #eventCard {
+            display: none;
+            border: 1px solid black;
+            padding: 10px;
+            margin-top: 10px;
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Community Event</h2>
+
+    <button id="registerBtn">Register</button>
+    <button id="hideBtn">Hide Event</button>
+
+    <div id="eventCard">
+        <h3>Rock Concert</h3>
+        <p>Category: Music</p>
+    </div>
+
+    <script>
+
+        // Handle click event using jQuery
+        $('#registerBtn').click(function () {
+
+            alert("Registration Successful!");
+
+            // Show event card with fadeIn effect
+            $('#eventCard').fadeIn();
+        });
+
+        // Hide event card with fadeOut effect
+        $('#hideBtn').click(function () {
+
+            $('#eventCard').fadeOut();
+        });
+
+    </script>
+
+</body>
+</html>

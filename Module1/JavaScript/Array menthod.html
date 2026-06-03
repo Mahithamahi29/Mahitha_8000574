@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Methods Example</title>
+</head>
+<body>
+    <h2>Check the browser console for output</h2>
+
+    <script>
+        let events = [
+          { id: 1, title: "Baking Workshop", category: "Workshop" },
+          { id: 2, title: "Rock Concert", category: "Music" },
+          { id: 3, title: "Yoga Session", category: "Health" },
+          { id: 4, title: "Classical Music Night", category: "Music" }
+        ];
+
+        events.push({
+          id: 5,
+          title: "Cooking Workshop",
+          category: "Workshop"
+        });
+
+        console.log("All Events:", events);
+
+        const musicEvents = events.filter(
+          event => event.category === "Music"
+        );
+
+        console.log("Music Events:", musicEvents);
+
+        const displayCards = events.map(
+          event => `${event.category} on ${event.title}`
+        );
+
+        console.log("Display Cards:", displayCards);
+    </script>
+</body>
+</html>

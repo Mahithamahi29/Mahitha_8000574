@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Registration Form</title>
+    <style>
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Event Registration Form</h2>
+
+    <form id="registrationForm">
+
+        <label>Name:</label><br>
+        <input type="text" name="name">
+        <div id="nameError" class="error"></div><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email">
+        <div id="emailError" class="error"></div><br>
+
+        <label>Select Event:</label><br>
+        <select name="event">
+            <option value="">Choose an Event</option>
+            <option value="Rock Concert">Rock Concert</option>
+            <option value="Baking Workshop">Baking Workshop</option>
+            <option value="Yoga Session">Yoga Session</option>
+        </select>
+        <div id="eventError" class="error"></div><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div id="message" class="success"></div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+
+        form.addEventListener("submit", function(event) {
+
+            // Prevent page refresh
+            event.preventDefault();
+
+            // Clear previous errors
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+            document.getElementById("eventError").textContent = "";
+            document.getElementById("message").textContent = "";
+
+            // Capture form values using form.elements
+            const name = form.elements["name"].value.trim();
+            const email = form.elements["email"].value.trim();
+            const selectedEvent = form.elements["event"].value;
+
+            let isValid = true;
+
+            // Name validation
+            if (name === "") {
+                document.getElementById("nameError").textContent =
+                    "Name is required";
+                isValid = false;
+            }
+
+            // Email validation
+            if (email === "") {
+                document.getElementById("emailError").textContent =
+                    "Email is required";
+                isValid = false;
+            }
+
+            // Event validation
+            if (selectedEvent === "") {
+                document.getElementById("eventError").textContent =
+                    "Please select an event";
+                isValid = false;
+            }
+
+            // Success message
+            if (isValid) {
+                document.getElementById("message").textContent =
+                    `Successfully registered ${name} for ${selectedEvent}`;
+            }
+        });
+    </script>
+
+</body>
+</html>

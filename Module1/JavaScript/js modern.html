@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modern JavaScript Features</title>
+</head>
+<body>
+
+    <h2>Community Events</h2>
+
+    <div id="output"></div>
+
+    <script>
+
+        const events = [
+            {
+                name: "Rock Concert",
+                category: "Music",
+                location: "City Hall"
+            },
+            {
+                name: "Baking Workshop",
+                category: "Workshop",
+                location: "Community Center"
+            },
+            {
+                name: "Yoga Session",
+                category: "Health",
+                location: "Park"
+            }
+        ];
+
+        const clonedEvents = [...events];
+
+        const musicEvents = clonedEvents.filter(
+            event => event.category === "Music"
+        );
+
+        function displayEvent(event, status = "Open") {
+
+            const { name, category, location } = event;
+
+            return `
+                <div>
+                    <h3>${name}</h3>
+                    <p>Category: ${category}</p>
+                    <p>Location: ${location}</p>
+                    <p>Status: ${status}</p>
+                    <hr>
+                </div>
+            `;
+        }
+
+        let output = "<h3>Music Events</h3>";
+
+        musicEvents.forEach(event => {
+            output += displayEvent(event);
+        });
+
+        document.getElementById("output").innerHTML = output;
+    </script>
+
+</body>
+</html>
